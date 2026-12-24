@@ -1,26 +1,26 @@
-// async function getData() {
-//     return new Promise((resolve, reject) => {
-//         setTimeout(() => {
-//             resolve(455)
-//         }, 3500);
-//     })
-// }
+let a = prompt("enter first number")
 
-async function getData() {
-    let x = await fetch('https://jsonplaceholder.typicode.com/todos/1')
-    let data = (await x).json()
-    console.log(x)
-    return data
+let b = prompt("enter second number")
+
+if (isNaN(a) || isNaN(b)) {
+    throw SyntaxError("sorry this is not allowed")
+}
+let sum = parseInt(a) + parseInt(b)
+
+function main() {
+    let x = 5
+
+    try {
+        console.log("the sum is  ", sum * x)
+        return true
+    } catch (error) {
+        console.log("error a gaya")
+        return false
+    }
+
+    finally {
+        console.log("files are being closed and db connection is being closed")
+    }
 }
 
-async function main() {
-    console.log("hello world 1");
-    console.log("hello world 2");
-    console.log("hello world 3");
-
-    let data = await getData()
-
-    console.log("hello world 4");
-}
-
-main()
+let c = main()
